@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102D50">
+  <meta name="description" content="NIOS Saathi by Enamul - Independent educational guidance and student support.">
+
+  <title>NIOS Saathi by Enamul</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* HEADER BRANDING */
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header .brand img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    header .brand-text h1 {
+      margin: 0;
+      color: #102D50;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    header .brand-text p {
+      margin: 4px 0 0;
+      color: #35A66F;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      header .brand img {
+        width: 58px;
+        height: 58px;
+      }
+
+      header .brand-text h1 {
+        font-size: 16px;
+      }
+
+      header .brand-text p {
+        font-size: 10px;
+      }
+    }
+
+    /* PROFESSIONAL GALLERY */
+    .homepage-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      width: 100%;
+      margin: 25px auto;
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e7edf2;
+      box-shadow: 0 4px 16px rgba(16, 45, 80, 0.09);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(16, 45, 80, 0.14);
+    }
+
+    .gallery-image-wrapper {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #eef2f5;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      min-height: 62px;
+      padding: 14px 15px 8px;
+      color: #263445;
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .gallery-caption.empty {
+      color: transparent;
+    }
+
+    .gallery-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 15px 15px;
+      margin-top: auto;
+    }
+
+    .gallery-actions button {
+      min-width: 105px;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      background: #102D50;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .gallery-actions button:hover {
+      background: #35A66F;
+    }
+
+    .gallery-actions button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .gallery-message {
+      text-align: center;
+      padding: 8px;
+      font-size: 13px;
+      color: #263445;
+    }
+
+    .announcement-date {
+      display: inline-block;
+      background: #eaf6ef;
+      color: #238653;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .announcement-loading,
+    .announcement-error,
+    .announcement-empty {
+      text-align: center;
+      padding: 15px;
+      color: #526174;
+      font-size: 14px;
+    }
+
+    /* CONTACT LINKS */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      margin-top: 18px;
+    }
+
+    .contact-links a {
+      color: #102D50;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-links a:hover {
+      color: #35A66F;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .homepage-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .gallery-image-wrapper {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="images/logo.png" alt="NIOS Saathi logo">
+
+      <div class="brand-text">
+        <h1>NIOS SAATHI</h1>
+        <p>BY ENAMUL</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#quick-access">Quick Access</a>
+      <a href="#about">About</a>
+      <a href="#levels">Learning Levels</a>
+      <a href="#announcements">Announcements</a>
+      <a href="#gallery">Gallery</a>
+      <a href="register.html">Registration</a>
+      <a href="#help">Help</a>
+      <a href="login.html">Student Login</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOMEPAGE -->
+    <section id="home">
+      <div id="banner-container">
+        <p>Loading banners...</p>
+      </div>
+
+      <p class="welcome">WELCOME TO NIOS SAATHI</p>
+      <h2>Your Learning Journey Starts Here.</h2>
+      <p>Learn • Explore • Achieve</p>
+      <p>Educational guidance and learning support for everyone.</p>
+
+      <a class="main-button" href="#levels">Explore Learning</a>
+    </section>
+
+
+    <!-- QUICK ACCESS -->
+    <section id="quick-access">
+      <h2>Quick Access</h2>
+      <p>Access our important services.</p>
+
+      <div class="quick-links-grid">
+
+        <a href="register.html" class="quick-link-card">
+          <div class="quick-link-icon">📝</div>
+          <h3>Admission Support</h3>
+          <p>Get admission guidance.</p>
+        </a>
+
+        <a href="#levels" class="quick-link-card">
+          <div class="quick-link-icon">📚</div>
+          <h3>Learning Levels</h3>
+          <p>Explore learning options.</p>
+        </a>
+
+        <a href="https://results.nios.ac.in/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="quick-link-card">
+          <div class="quick-link-icon">🎓</div>
+          <h3>Check Results</h3>
+          <p>Visit official NIOS results.</p>
+        </a>
+
+        <a href="login.html" class="quick-link-card">
+          <div class="quick-link-icon">👤</div>
+          <h3>Student Login</h3>
+          <p>Open your dashboard.</p>
+        </a>
+
+        <a href="#help" class="quick-link-card">
+          <div class="quick-link-icon">🤝</div>
+          <h3>Student Support</h3>
+          <p>Get help and assistance.</p>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About NIOS Saathi</h2>
+
+      <p>
+        NIOS Saathi by Enamul is an independent educational
+        guidance and student support platform for learners,
+        school dropouts and marginalised communities in India.
+      </p>
+
+      <p>
+        Our aim is to make educational guidance and learning
+        support more accessible to everyone.
+      </p>
+    </section>
+
+
+    <!-- LEARNING LEVELS -->
+    <section id="levels">
+      <h2>Explore Learning Levels</h2>
+      <p>Choose your learning level.</p>
+
+      <div class="level-list">
+
+        <div class="level-card">
+          <h3>Level A</h3>
+          <p>Learning support</p>
+        </div>
+
+        <div class="level-card">
+          <h3>Level B</h3>
+          <p>Learning support</p>
+        </div>
+
+        <div class="level-card">
+          <h3>Level C</h3>
+          <p>Learning support</p>
+        </div>
+
+        <div class="level-card">
+          <h3>Secondary</h3>
+          <p>Class 10 guidance</p>
+        </div>
+
+        <div class="level-card">
+          <h3>Senior Secondary</h3>
+          <p>Class 12 guidance</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="announcements">
+      <h2>Latest Announcements</h2>
+      <p>Stay connected with important updates.</p>
+
+      <div class="announcement-list" id="announcement-list">
+        <p class="announcement-loading">
+          Loading latest announcements...
+        </p>
+      </div>
+    </section>
+
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <h2>Our Gallery</h2>
+      <p>Moments from our learning community.</p>
+
+      <div id="gallery-container">
+        <p>Loading gallery...</p>
+      </div>
+
+      <p id="gallery-message"
+         class="gallery-message"
+         aria-live="polite"></p>
+    </section>
+
+
+    <!-- HELP AND CONTACT -->
+    <section id="help">
+      <h2>Need Help?</h2>
+      <p>We are here to support your learning journey.</p>
+      <p>Contact our support team for assistance.</p>
+
+      <div class="contact-links">
+
+        <a href="https://wa.me/919350480821"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp: +91 93504 80821
+        </a>
+
+        <a href="mailto:nios.saathi.by.enamul@gmail.com">
+          Email: nios.saathi.by.enamul@gmail.com
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>NIOS Saathi by Enamul</h3>
+    <p>Learn • Explore • Achieve</p>
+    <p>© 2026 NIOS Saathi by Enamul</p>
+
+    <p class="disclaimer">
+      This is an independent educational support platform.
+      It is not affiliated with or endorsed by NIOS.
+    </p>
+  </footer>
+
+
+  <!-- FIREBASE AND SUPABASE HOMEPAGE DATA -->
+  <script type="module">
+
+    import { db } from "./firebase.js";
+
+    import {
+      collection,
+      getDocs,
+      query,
+      where,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    import {
+      homepageStorage
+    } from "./supabase-homepage.js";
+
+
+    // ANNOUNCEMENTS
+
+    const announcementList =
+      document.getElementById("announcement-list");
+
+    function formatAnnouncementDate(timestamp) {
+      if (!timestamp) return "Latest Update";
+
+      const date = timestamp.toDate
+        ? timestamp.toDate()
+        : new Date(timestamp);
+
+      if (isNaN(date.getTime())) return "Latest Update";
+
+      return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    async function loadAnnouncements() {
+      try {
+        announcementList.innerHTML =
+          '<p class="announcement-loading">Loading latest announcements...</p>';
+
+        const announcementsQuery = query(
+          collection(db, "homepageAnnouncements"),
+          where("published", "==", true)
+        );
+
+        const snapshot = await getDocs(announcementsQuery);
+
+        const announcements = snapshot.docs.map(document => ({
+          id: document.id,
+          ...document.data()
+        }));
+
+        announcements.sort((a, b) => {
+          const dateA = a.createdAt?.toMillis
+            ? a.createdAt.toMillis()
+            : 0;
+
+          const dateB = b.createdAt?.toMillis
+            ? b.createdAt.toMillis()
+            : 0;
+
+          return dateB - dateA;
+        });
+
+        const latestAnnouncements = announcements.slice(0, 6);
+
+        announcementList.innerHTML = "";
+
+        if (latestAnnouncements.length === 0) {
+          announcementList.innerHTML = `
+            <p class="announcement-empty">
+              No announcements available at the moment.
+              Please check again later.
+            </p>
+          `;
+          return;
+        }
+
+        latestAnnouncements.forEach(item => {
+
+          const card = document.createElement("div");
+          card.className = "announcement-card";
+
+          const date = document.createElement("span");
+          date.className = "announcement-date";
+          date.textContent = formatAnnouncementDate(item.createdAt);
+
+          const category = document.createElement("span");
+          category.className = "announcement-category";
+          category.textContent = " • " + (item.category || "General Notice");
+
+          const title = document.createElement("h3");
+          title.textContent = item.title || "Announcement";
+
+          const message = document.createElement("p");
+          message.textContent = item.message || "";
+
+          card.appendChild(date);
+          card.appendChild(category);
+          card.appendChild(title);
+          card.appendChild(message);
+
+          announcementList.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error("Announcement loading error:", error);
+
+        announcementList.innerHTML = `
+          <p class="announcement-error">
+            Unable to load announcements.
+            Please refresh the page and try again.
+          </p>
+        `;
+      }
+    }
+
+
+    // SUPABASE HOMEPAGE IMAGES
+
+    const BUCKET = "nios-homepage";
+
+    const bannerContainer =
+      document.getElementById("banner-container");
+
+    const galleryContainer =
+      document.getElementById("gallery-container");
+
+    const galleryMessage =
+      document.getElementById("gallery-message");
+
+    let bannerIndex = 0;
+    let bannerImages = [];
+
+    // BANNER CHANGES EVERY 5 SECONDS
+    const BANNER_INTERVAL = 5000;
+
+
+    // GET PUBLIC IMAGE URL
+
+    function getPublicImageUrl(filePath) {
+      const result = homepageStorage.storage
+        .from(BUCKET)
+        .getPublicUrl(filePath);
+
+      return result.data.publicUrl;
+    }
+
+
+    // LOAD IMAGES FROM SUPABASE
+
+    async function loadImages(folder) {
+      const { data, error } =
+        await homepageStorage.storage
+          .from(BUCKET)
+          .list(folder, {
+            limit: 100,
+            sortBy: {
+              column: "created_at",
+              order: "desc"
+            }
+          });
+
+      if (error) throw error;
+
+      return (data || [])
+        .filter(file =>
+          file.name &&
+          /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(file.name)
+        )
+        .map(file => ({
+          name: file.name,
+          url: getPublicImageUrl(folder + "/" + file.name)
+        }));
+    }
+
+
+    // DISPLAY BANNERS
+
+    function showBanner(index) {
+      if (!bannerImages.length) {
+        bannerContainer.innerHTML =
+          "<p>No homepage banners available yet.</p>";
+        return;
+      }
+
+      bannerIndex =
+        (index + bannerImages.length) % bannerImages.length;
+
+      const banner = bannerImages[bannerIndex];
+
+      bannerContainer.innerHTML = `
+        <div class="homepage-banner">
+          <img
+            src="${banner.url}"
+            alt="NIOS Saathi homepage banner"
+          >
+
+          ${
+            bannerImages.length > 1
+              ? `
+                <div class="banner-controls">
+                  <button id="previous-banner" type="button">❮</button>
+                  <span>${bannerIndex + 1} / ${bannerImages.length}</span>
+                  <button id="next-banner" type="button">❯</button>
+                </div>
+              `
+              : ""
+          }
+        </div>
+      `;
+
+      const previousButton =
+        document.getElementById("previous-banner");
+
+      const nextButton =
+        document.getElementById("next-banner");
+
+      if (previousButton) {
+        previousButton.addEventListener("click", () => {
+          showBanner(bannerIndex - 1);
+        });
+      }
+
+      if (nextButton) {
+        nextButton.addEventListener("click", () => {
+          showBanner(bannerIndex + 1);
+        });
+      }
+    }
+
+
+    // LOAD BANNERS
+
+    async function loadBanners() {
+      try {
+        bannerImages = await loadImages("banners");
+
+        if (bannerImages.length > 0) {
+          if (bannerIndex >= bannerImages.length) {
+            bannerIndex = 0;
+          }
+
+          showBanner(bannerIndex);
+
+        } else {
+          bannerIndex = 0;
+
+          bannerContainer.innerHTML =
+            "<p>No homepage banners available yet.</p>";
+        }
+
+      } catch (error) {
+        console.error("Banner loading error:", error);
+
+        bannerContainer.innerHTML =
+          `<p>Banner error: ${error.message}</p>`;
+      }
+    }
+
+
+    // SHARE GALLERY IMAGE
+
+    async function shareImage(url, filename, caption, button) {
+      const originalText = button.textContent;
+
+      try {
+        button.disabled = true;
+        button.textContent = "Preparing...";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Unable to load image.");
+        }
+
+        const blob = await response.blob();
+
+        const extension =
+          filename.split(".").pop().toLowerCase();
+
+        const mimeTypes = {
+          jpg: "image/jpeg",
+          jpeg: "image/jpeg",
+          png: "image/png",
+          webp: "image/webp",
+          gif: "image/gif",
+          avif: "image/avif"
+        };
+
+        const file = new File(
+          [blob],
+          filename,
+          {
+            type:
+              mimeTypes[extension] ||
+              blob.type ||
+              "image/jpeg"
+          }
+        );
+
+        const shareText = caption
+          ? caption + " — NIOS Saathi by Enamul"
+          : "A photo from the NIOS Saathi gallery.";
+
+        if (
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare({ files: [file] })
+        ) {
+          await navigator.share({
+            files: [file],
+            title: "NIOS Saathi by Enamul",
+            text: shareText
+          });
+
+        } else if (navigator.share) {
+          await navigator.share({
+            title: "NIOS Saathi by Enamul",
+            text: shareText + " " + url,
+            url: url
+          });
+
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+
+          galleryMessage.textContent =
+            "Image link copied. You can now share it.";
+
+        } else {
+          throw new Error("Sharing is not supported by this browser.");
+        }
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Share error:", error);
+
+          galleryMessage.textContent =
+            "Unable to share this photo. Please try again using a supported browser.";
+        }
+
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+
+    // LOAD CAPTIONS AND GALLERY
+
+    async function loadGallery() {
+      try {
+        galleryMessage.textContent = "";
+
+        const images = await loadImages("gallery");
+
+        if (images.length === 0) {
+          galleryContainer.innerHTML =
+            "<p>No gallery images available yet.</p>";
+          return;
+        }
+
+        // GET EACH IMAGE'S CAPTION FROM FIRESTORE
+        const imagesWithCaptions = await Promise.all(
+          images.map(async image => {
+            try {
+              const captionRef = doc(
+                db,
+                "galleryCaptions",
+                image.name
+              );
+
+              const captionSnapshot = await getDoc(captionRef);
+
+              return {
+                ...image,
+                caption: captionSnapshot.exists()
+                  ? (captionSnapshot.data().caption || "")
+                  : ""
+              };
+
+            } catch (error) {
+              console.error(
+                "Caption loading error for:",
+                image.name,
+                error
+              );
+
+              return {
+                ...image,
+                caption: ""
+              };
+            }
+          })
+        );
+
+        galleryContainer.innerHTML = "";
+
+        const grid = document.createElement("div");
+        grid.className = "homepage-gallery-grid";
+
+        imagesWithCaptions.forEach((image, index) => {
+
+          const card = document.createElement("div");
+          card.className = "gallery-item";
+
+          const imageWrapper = document.createElement("div");
+          imageWrapper.className = "gallery-image-wrapper";
+
+          const photo = document.createElement("img");
+          photo.src = image.url;
+          photo.alt = "NIOS Saathi gallery image " + (index + 1);
+          photo.loading = "lazy";
+
+          imageWrapper.appendChild(photo);
+
+          const captionElement = document.createElement("div");
+          captionElement.className = "gallery-caption";
+
+          if (image.caption.trim()) {
+            captionElement.textContent = image.caption;
+          } else {
+            captionElement.classList.add("empty");
+            captionElement.textContent = " ";
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "gallery-actions";
+
+          const shareButton = document.createElement("button");
+          shareButton.type = "button";
+          shareButton.className = "share-gallery";
+          shareButton.textContent = "↗ Share";
+
+          shareButton.addEventListener("click", () => {
+            shareImage(
+              image.url,
+              image.name,
+              image.caption,
+              shareButton
+            );
+          });
+
+          actions.appendChild(shareButton);
+
+          card.appendChild(imageWrapper);
+          card.appendChild(captionElement);
+          card.appendChild(actions);
+
+          grid.appendChild(card);
+        });
+
+        galleryContainer.appendChild(grid);
+
+      } catch (error) {
+        console.error("Gallery loading error:", error);
+
+        galleryContainer.innerHTML =
+          `<p>Gallery error: ${error.message}</p>`;
+      }
+    }
+
+
+    // LOAD ALL HOMEPAGE IMAGES
+
+    async function loadHomepageImages() {
+      await Promise.all([
+        loadBanners(),
+        loadGallery()
+      ]);
+    }
+
+
+    // INITIAL LOADING
+
+    loadAnnouncements();
+    loadHomepageImages();
+
+
+    // AUTOMATIC BANNER SLIDESHOW - EVERY 5 SECONDS
+
+    setInterval(() => {
+      if (bannerImages.length > 1) {
+        showBanner(bannerIndex + 1);
+      }
+    }, BANNER_INTERVAL);
+
+
+    // REFRESH HOMEPAGE DATA EVERY 60 SECONDS
+
+    setInterval(() => {
+      loadAnnouncements();
+      loadHomepageImages();
+    }, 60000);
+
+  </script>
+  
+
+  
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => {
+            console.log("NIOS Saathi service worker registered.");
+          })
+          .catch(error => {
+            console.error("Service worker registration failed:", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>

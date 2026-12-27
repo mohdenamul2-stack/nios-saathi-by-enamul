@@ -1,0 +1,1402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102D50">
+<title>Student Registration | NIOS Saathi</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.registration-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.registration-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.registration-heading h2 {
+  color: #102D50;
+  margin-bottom: 8px;
+}
+
+.registration-heading p {
+  color: #647184;
+  line-height: 1.6;
+}
+
+.registration-form {
+  background: #fff;
+  padding: 26px;
+  border: 1px solid #e1e7ed;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px #102d5010;
+}
+
+.form-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 9px;
+  margin-bottom: 24px;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid #e4e9ef;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.form-section h3 {
+  grid-column: 1 / -1;
+  color: #102D50;
+  font-size: 17px;
+  margin: 0 0 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e7edf2;
+}
+
+.form-section h4,
+.form-section > p,
+.form-section > .notice,
+.form-section > .warning,
+.form-section > .small-text,
+.form-section > .checklist,
+.form-section > .hidden-section,
+.form-section > #subject-options,
+.form-section > #subject-count,
+.form-section > #subject-error,
+.form-section > #subject-instruction {
+  grid-column: 1 / -1;
+}
+
+.form-section label:not(.subject-option) {
+  align-self: center;
+  color: #344256;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.form-section input:not([type="checkbox"]),
+.form-section select {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #ccd6e0;
+  border-radius: 7px;
+  background: #fff;
+  color: #263445;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+  border-color: #35A66F;
+  box-shadow: 0 0 0 3px #35a66f1a;
+}
+
+.form-section input::placeholder {
+  color: #9aa5b1;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 65px !important;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 9px;
+  border: none;
+  background: transparent;
+  color: #1769aa;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 7px;
+}
+
+.password-toggle:hover {
+  color: #102D50;
+}
+
+.dob-label {
+  grid-column: 1 / -1;
+}
+
+.dob-selectors {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.2fr;
+  gap: 10px;
+}
+
+.dob-selectors select {
+  width: 100%;
+  min-width: 0;
+}
+
+.notice,
+.warning {
+  padding: 13px 15px;
+  margin: 8px 0;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice {
+  border-left: 4px solid #35A66F;
+  background: #eff8f2;
+  color: #285d40;
+}
+
+.warning {
+  border-left: 4px solid #d99a20;
+  background: #fff8e8;
+  color: #795817;
+}
+
+.small-text {
+  font-size: 12px;
+  color: #687586;
+  line-height: 1.6;
+}
+
+.hidden-section {
+  display: none !important;
+}
+
+/* SECTIONS 4, 5 AND 6 */
+
+.registration-form > .plain-section {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 25px 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+.plain-section > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.plain-section h3 {
+  display: block;
+  width: 100%;
+  color: #102D50;
+  font-size: 17px;
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e7edf2;
+  text-align: left;
+}
+
+.plain-section p {
+  width: 100%;
+  color: #344256;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 9px 0;
+  text-align: left;
+}
+
+.plain-section h4 {
+  color: #102D50;
+  font-size: 14px;
+  margin: 15px 0 7px;
+}
+
+/* DOCUMENT CHECKLIST */
+
+.plain-section .checklist {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 8px 0 14px;
+  padding: 0;
+}
+
+.plain-section .checklist label {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+  padding: 6px 0;
+  margin: 0 !important;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #344256;
+  font-size: 13px !important;
+  line-height: 1.5;
+  font-weight: 400 !important;
+  text-align: left;
+}
+
+.plain-section .checklist input[type="checkbox"],
+.plain-section .subject-option input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  display: inline-block !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  flex: 0 0 16px !important;
+  accent-color: #35A66F;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.plain-section .checklist label input[type="checkbox"]:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* DOCUMENT REVIEW DECLARATION */
+
+.plain-section > label.subject-option {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+  padding: 7px 0;
+  margin: 5px 0 !important;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #344256;
+  font-size: 13px !important;
+  line-height: 1.5;
+  font-weight: 400 !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plain-section > label.subject-option span {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* SUBJECT SELECTION */
+
+.subject-group-title {
+  color: #102D50 !important;
+  font-weight: 700;
+  font-size: 14px !important;
+  margin: 15px 0 5px !important;
+}
+
+#subject-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 8px;
+}
+
+#subject-options .subject-option {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 8px;
+  padding: 5px 0;
+  margin: 0 !important;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #344256;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+#subject-options .subject-option input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  display: inline-block !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  flex: 0 0 16px !important;
+  accent-color: #35A66F;
+  box-shadow: none !important;
+}
+
+#subject-options .subject-option:hover {
+  color: #102D50;
+}
+
+#subject-count {
+  color: #102D50 !important;
+  font-weight: 700;
+  font-size: 14px !important;
+  margin: 9px 0;
+}
+
+#subject-error {
+  color: #b42318 !important;
+  font-size: 13px !important;
+}
+
+#registration-message {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.registration-submit {
+  width: 100%;
+  border: none;
+  background: #102D50;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.registration-submit:hover {
+  background: #17436f;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.registration-contact {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+  .registration-container {
+    margin: 18px auto;
+    padding: 0 11px;
+  }
+
+  .registration-form {
+    padding: 13px;
+  }
+
+  .form-section:not(.plain-section) {
+    padding: 15px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .form-section:not(.plain-section) h3,
+  .form-section:not(.plain-section) h4,
+  .form-section:not(.plain-section) > p,
+  .form-section:not(.plain-section) > .notice,
+  .form-section:not(.plain-section) > .warning,
+  .form-section:not(.plain-section) > .small-text,
+  .form-section:not(.plain-section) > .checklist,
+  .form-section:not(.plain-section) > .hidden-section,
+  .form-section:not(.plain-section) > #subject-options,
+  .form-section:not(.plain-section) > #subject-count,
+  .form-section:not(.plain-section) > #subject-error,
+  .form-section:not(.plain-section) > #subject-instruction {
+    grid-column: 1;
+  }
+
+  .form-section:not(.plain-section) label:not(.subject-option) {
+    margin-top: 9px;
+  }
+
+  .dob-selectors {
+    grid-column: 1;
+    grid-template-columns: 1fr 1.4fr 1.2fr;
+    gap: 6px;
+  }
+
+  .dob-selectors select {
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+
+  .registration-form > .plain-section {
+    margin: 22px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>NIOS SAATHI</h1>
+    <p>BY ENAMUL</p>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="register.html">Student Registration</a>
+    <a href="login.html">Student Login</a>
+  </nav>
+</header>
+
+<main class="registration-container">
+
+  <div class="registration-heading">
+    <h2>Student Registration</h2>
+    <p>
+      Create your NIOS Saathi student account to receive
+      educational guidance and admission support.
+    </p>
+  </div>
+
+  <div class="notice">
+    Official NIOS admission is completed through the
+    official NIOS website. Registration here creates
+    your NIOS Saathi student account.
+  </div>
+
+  <form id="registration-form" class="registration-form">
+
+    <!-- 1. PERSONAL INFORMATION -->
+
+    <div class="form-section">
+
+      <h3>1. Personal Information</h3>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname"
+        autocomplete="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email"
+        autocomplete="email" placeholder="Enter your email address" required>
+
+      <label for="password">Create Password</label>
+
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password"
+          minlength="6" autocomplete="new-password"
+          placeholder="Create a password" required>
+
+        <button type="button" class="password-toggle"
+          id="password-toggle" aria-label="Show password"
+          aria-pressed="false">Show</button>
+      </div>
+
+      <label for="mobile">Mobile Number</label>
+      <input type="tel" id="mobile" name="mobile"
+        autocomplete="tel" placeholder="Enter mobile number" required>
+
+      <label class="dob-label">Date of Birth</label>
+
+      <div class="dob-selectors">
+        <select id="dob-day" required aria-label="Day">
+          <option value="">Day</option>
+        </select>
+
+        <select id="dob-month" required aria-label="Month">
+          <option value="">Month</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+
+        <select id="dob-year" required aria-label="Year">
+          <option value="">Year</option>
+        </select>
+      </div>
+
+      <label for="state">State in India</label>
+      <input type="text" id="state" placeholder="Enter your state" required>
+
+      <label for="district">District</label>
+      <input type="text" id="district" placeholder="Enter your district" required>
+
+    </div>
+
+    <!-- 2. APPLICANT CATEGORY -->
+
+    <div class="form-section">
+
+      <h3>2. Applicant Category</h3>
+
+      <label for="applicant-category">Select your applicant category</label>
+
+      <select id="applicant-category" required>
+        <option value="">Select category</option>
+        <option value="Indian Student">Indian Student</option>
+        <option value="Refugee">Refugee</option>
+        <option value="Asylum Seeker">Asylum Seeker</option>
+      </select>
+
+      <label for="residing-india">Are you currently residing in India?</label>
+
+      <select id="residing-india" required>
+        <option value="">Select answer</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <p id="residence-warning" class="warning hidden-section">
+        NIOS Saathi currently accepts support requests
+        only from applicants residing in India.
+      </p>
+
+    </div>
+
+    <!-- 3. EDUCATION INFORMATION -->
+
+    <div class="form-section">
+
+      <h3>3. Education Information</h3>
+
+      <label for="level">Learning Level</label>
+
+      <select id="level" required>
+        <option value="">Select your level</option>
+        <option value="Level A">Level A (Class 3 equivalent)</option>
+        <option value="Level B">Level B (Class 5 equivalent)</option>
+        <option value="Level C">Level C (Class 8 equivalent)</option>
+        <option value="Secondary">Secondary (Class 10)</option>
+        <option value="Senior Secondary">Senior Secondary (Class 12)</option>
+      </select>
+
+      <div id="obe-age-section" class="hidden-section">
+        <label for="obe-age-group">OBE Applicant Age Group</label>
+
+        <select id="obe-age-group">
+          <option value="">Select age group</option>
+          <option value="Child (6–14 years)">Child (6–14 years)</option>
+          <option value="Adolescent/Adult (14+ years)">Adolescent/Adult (14+ years)</option>
+        </select>
+
+        <p class="small-text">
+          Select your applicable age group.
+          Final eligibility is subject to current NIOS guidelines.
+        </p>
+      </div>
+
+      <label for="qualification">Previous Qualification</label>
+      <input type="text" id="qualification"
+        placeholder="Enter previous qualification">
+
+      <label for="medium">Medium of Study</label>
+
+      <select id="medium" required>
+        <option value="">Select medium</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Urdu">Urdu</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <div id="class10-section" class="hidden-section">
+
+        <div class="warning">
+          <strong>Important for Class 12 admission:</strong>
+          You must possess a Class 10 passing certificate
+          recognised by an Indian education board.
+        </div>
+
+        <label for="class10-passed">
+          Have you passed Class 10 from a recognised Indian board?
+        </label>
+
+        <select id="class10-passed">
+          <option value="">Select answer</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- 4. REQUIRED DOCUMENTS -->
+
+    <div class="form-section plain-section">
+
+      <h3>4. Required Documents</h3>
+
+      <p>
+        Review the documents required for your applicant
+        category. Keep applicable documents ready for
+        the official admission process.
+      </p>
+
+      <div id="indian-documents" class="hidden-section">
+
+        <h4>For Indian Students</h4>
+
+        <div class="checklist">
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Aadhaar card or other applicable identity document</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Birth certificate or School Leaving Certificate</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Previous qualification marksheet, if available</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Passport-size photograph</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Signature on plain paper</span>
+          </label>
+
+        </div>
+      </div>
+
+      <div id="refugee-documents" class="hidden-section">
+
+        <h4>For Refugees / Asylum Seekers</h4>
+
+        <div class="checklist">
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Valid UNHCR card</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Valid ID or passport, if available</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Previous qualification marksheet, if available</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Address proof in India</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Passport-size photograph</span>
+          </label>
+
+          <label>
+            <input type="checkbox" disabled>
+            <span>Signature on plain paper</span>
+          </label>
+
+        </div>
+      </div>
+
+      <div class="notice">
+        These are preparation checklists. Final document
+        acceptance is subject to applicable NIOS admission
+        requirements.
+      </div>
+
+      <label class="subject-option">
+        <input type="checkbox" id="documents-reviewed" required>
+        <span>
+          I have reviewed the document checklist applicable to my category.
+        </span>
+      </label>
+
+      <p class="small-text">
+        NIOS Saathi does not collect identity-document
+        numbers or identity-document uploads through
+        this registration form.
+      </p>
+
+    </div>
+
+    <!-- 5. SUBJECT SELECTION -->
+
+    <div class="form-section plain-section">
+
+      <h3>5. Subject Selection</h3>
+
+      <p>
+        Select between 5 and 7 subjects, including at least
+        one language subject.
+      </p>
+
+      <p class="small-text">
+        Subject availability and final selection must be
+        checked through the official NIOS admission website.
+      </p>
+
+      <p id="subject-instruction">
+        First select your learning level.
+      </p>
+
+      <p id="subject-count">Selected subjects: 0 / 7</p>
+
+      <div id="subject-options"></div>
+
+      <p id="subject-error"></p>
+
+    </div>
+
+    <!-- 6. ELIGIBILITY AND DECLARATION -->
+
+    <div class="form-section plain-section">
+
+      <h3>6. Eligibility and Declaration</h3>
+
+      <label class="subject-option">
+        <input type="checkbox" id="eligibility-confirmed" required>
+        <span>
+          I confirm that the information I have provided
+          is accurate and that I will follow the applicable
+          NIOS eligibility requirements.
+        </span>
+      </label>
+
+      <label class="subject-option">
+        <input type="checkbox" id="privacy-consent" required>
+        <span>
+          I agree that my information may be used to provide
+          educational guidance and manage my NIOS Saathi
+          student account.
+        </span>
+      </label>
+
+      <p class="small-text">
+        Official NIOS admission must be completed through
+        the official NIOS website.
+      </p>
+
+    </div>
+
+    <p id="registration-message" role="status" aria-live="polite"></p>
+
+    <button type="submit" id="register-button" class="registration-submit">
+      Submit Registration
+    </button>
+
+  </form>
+
+  <p class="registration-contact">
+    Need help?
+    <a href="mailto:nios.saathi.by.enamul@gmail.com">
+      nios.saathi.by.enamul@gmail.com
+    </a>
+  </p>
+
+</main>
+
+<footer>
+  <p>© 2026 NIOS Saathi by Enamul</p>
+  <p>Learn • Explore • Achieve</p>
+  <p>
+    This is an independent platform. It is not affiliated
+    with, operated by, sponsored by, or endorsed by NIOS.
+  </p>
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const form = document.getElementById("registration-form");
+const message = document.getElementById("registration-message");
+const subjectError = document.getElementById("subject-error");
+const button = document.getElementById("register-button");
+
+const levelSelect = document.getElementById("level");
+const categorySelect = document.getElementById("applicant-category");
+const residenceSelect = document.getElementById("residing-india");
+
+const ageSection = document.getElementById("obe-age-section");
+const ageSelect = document.getElementById("obe-age-group");
+
+const class10Section = document.getElementById("class10-section");
+const class10Select = document.getElementById("class10-passed");
+
+const subjectOptions = document.getElementById("subject-options");
+const subjectCount = document.getElementById("subject-count");
+const subjectInstruction = document.getElementById("subject-instruction");
+
+// PASSWORD SHOW / HIDE
+
+const passwordInput = document.getElementById("password");
+const passwordToggle = document.getElementById("password-toggle");
+
+passwordToggle.addEventListener("click", () => {
+  const isHidden = passwordInput.type === "password";
+
+  passwordInput.type = isHidden ? "text" : "password";
+  passwordToggle.textContent = isHidden ? "Hide" : "Show";
+
+  passwordToggle.setAttribute(
+    "aria-label",
+    isHidden ? "Hide password" : "Show password"
+  );
+
+  passwordToggle.setAttribute("aria-pressed", String(isHidden));
+});
+
+// DATE OF BIRTH
+
+const daySelect = document.getElementById("dob-day");
+const monthSelect = document.getElementById("dob-month");
+const yearSelect = document.getElementById("dob-year");
+
+for (let day = 1; day <= 31; day++) {
+  const option = document.createElement("option");
+  option.value = String(day).padStart(2, "0");
+  option.textContent = day;
+  daySelect.appendChild(option);
+}
+
+const currentYear = new Date().getFullYear();
+
+for (let year = currentYear; year >= currentYear - 100; year--) {
+  const option = document.createElement("option");
+  option.value = String(year);
+  option.textContent = year;
+  yearSelect.appendChild(option);
+}
+
+function getDateOfBirth() {
+  const day = daySelect.value;
+  const month = monthSelect.value;
+  const year = yearSelect.value;
+
+  if (!day || !month || !year) {
+    return null;
+  }
+
+  const date = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
+
+  if (
+    date.getFullYear() !== Number(year) ||
+    date.getMonth() !== Number(month) - 1 ||
+    date.getDate() !== Number(day) ||
+    date > new Date()
+  ) {
+    return null;
+  }
+
+  return `${year}-${month}-${day}`;
+}
+
+// LANGUAGE SUBJECTS
+
+const languageSubjects = [
+  "English",
+  "Hindi",
+  "Urdu",
+  "Telugu",
+  "Arabic",
+  "Bengali"
+];
+
+// OBE SUBJECTS
+
+const obeSubjects = [
+  "Environmental Studies",
+  "Mathematics",
+  "Basic Computer Skills",
+  "Social Science",
+  "Science",
+  "Veda",
+  "Vijnana",
+  "Yoga",
+  "Cutting and Tailoring",
+  "Beauty Culture",
+  "Food Processing",
+  "Toy Making",
+  "Painting",
+  "Bee Keeping",
+  "Art and Craft",
+  "Furniture Making",
+  "Bamboo Craft",
+  "Vermicomposting",
+  "Agriculture",
+  "Bakery",
+  "Health and Our Food",
+  "Flower Farming",
+  "Child Care Assistance",
+  "Vocational Skills"
+];
+
+// SECONDARY SUBJECTS
+
+const secondarySubjects = [
+  "Mathematics",
+  "Science and Technology",
+  "Social Science",
+  "Economics",
+  "Business Studies",
+  "Home Science",
+  "Psychology",
+  "Indian Culture and Heritage",
+  "Painting",
+  "Data Entry Operations",
+  "Accountancy",
+  "Veda Adhyan",
+  "Sanskrit Vyakaran",
+  "Bharatiya Darshan",
+  "Sanskrit Sahitya"
+];
+
+// SENIOR SECONDARY SUBJECTS
+
+const seniorSecondarySubjects = [
+  "Mathematics",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "History",
+  "Geography",
+  "Political Science",
+  "Economics",
+  "Business Studies",
+  "Accountancy",
+  "Home Science",
+  "Psychology",
+  "Computer Science",
+  "Sociology",
+  "Painting",
+  "Environmental Science",
+  "Mass Communication",
+  "Data Entry Operations",
+  "Introduction to Law",
+  "Library and Information Science",
+  "Veda Adhyan",
+  "Sanskrit Vyakaran",
+  "Bharatiya Darshan",
+  "Sanskrit Sahitya"
+];
+
+function isOBE(level) {
+  return ["Level A", "Level B", "Level C"].includes(level);
+}
+
+// UPDATE FORM SECTIONS
+
+function updateFormSections() {
+  const level = levelSelect.value;
+  const category = categorySelect.value;
+
+  ageSection.classList.toggle("hidden-section", !isOBE(level));
+  ageSelect.required = isOBE(level);
+
+  class10Section.classList.toggle(
+    "hidden-section",
+    level !== "Senior Secondary"
+  );
+
+  class10Select.required = level === "Senior Secondary";
+
+  document.getElementById("indian-documents")
+    .classList.toggle(
+      "hidden-section",
+      category !== "Indian Student"
+    );
+
+  document.getElementById("refugee-documents")
+    .classList.toggle(
+      "hidden-section",
+      !["Refugee", "Asylum Seeker"].includes(category)
+    );
+
+  updateSubjects();
+}
+
+levelSelect.addEventListener("change", updateFormSections);
+categorySelect.addEventListener("change", updateFormSections);
+
+// SUBJECT SELECTION
+
+function updateSubjects() {
+  const level = levelSelect.value;
+
+  subjectOptions.innerHTML = "";
+  subjectError.textContent = "";
+  subjectCount.textContent = "Selected subjects: 0 / 7";
+
+  if (!level) {
+    subjectInstruction.textContent =
+      "First select your learning level.";
+    return;
+  }
+
+  subjectInstruction.textContent =
+    "Choose 5 to 7 subjects, including at least one language.";
+
+  let otherSubjects = [];
+
+  if (isOBE(level)) {
+    otherSubjects = obeSubjects;
+  } else if (level === "Secondary") {
+    otherSubjects = secondarySubjects;
+  } else if (level === "Senior Secondary") {
+    otherSubjects = seniorSecondarySubjects;
+  }
+
+  const groups = [
+    {
+      title: "Language Subjects",
+      subjects: languageSubjects,
+      language: true
+    },
+    {
+      title: "Other Subjects",
+      subjects: otherSubjects,
+      language: false
+    }
+  ];
+
+  groups.forEach(group => {
+    const heading = document.createElement("p");
+    heading.className = "subject-group-title";
+    heading.textContent = group.title;
+    subjectOptions.appendChild(heading);
+
+    group.subjects.forEach(subject => {
+      const label = document.createElement("label");
+      label.className = "subject-option";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "subjects";
+      checkbox.value = subject;
+      checkbox.dataset.language = String(group.language);
+
+      checkbox.addEventListener("change", validateSubjects);
+
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(subject));
+
+      subjectOptions.appendChild(label);
+    });
+  });
+}
+
+// VALIDATE SUBJECT COUNT
+
+function validateSubjects() {
+  const selected = Array.from(
+    document.querySelectorAll('input[name="subjects"]:checked')
+  );
+
+  const hasLanguage = selected.some(
+    input => input.dataset.language === "true"
+  );
+
+  subjectCount.textContent =
+    `Selected subjects: ${selected.length} / 7`;
+
+  if (selected.length > 7) {
+    subjectError.textContent =
+      "You can select a maximum of seven subjects.";
+  } else if (selected.length < 5) {
+    subjectError.textContent =
+      "Please select at least five subjects.";
+  } else if (!hasLanguage) {
+    subjectError.textContent =
+      "Please select at least one language subject.";
+  } else {
+    subjectError.textContent = "";
+  }
+}
+
+// RESIDENCE WARNING
+
+residenceSelect.addEventListener("change", () => {
+  const warning = document.getElementById("residence-warning");
+
+  warning.classList.toggle(
+    "hidden-section",
+    residenceSelect.value !== "No"
+  );
+});
+
+// REGISTRATION
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  message.textContent = "";
+  subjectError.textContent = "";
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  if (residenceSelect.value !== "Yes") {
+    message.style.color = "red";
+    message.textContent =
+      "Registration support is currently available only to applicants residing in India.";
+    return;
+  }
+
+  const dateOfBirth = getDateOfBirth();
+
+  if (!dateOfBirth) {
+    message.style.color = "red";
+    message.textContent = "Please select a valid date of birth.";
+    return;
+  }
+
+  const selected = Array.from(
+    document.querySelectorAll('input[name="subjects"]:checked')
+  );
+
+  const selectedSubjects = selected.map(input => input.value);
+
+  const hasLanguage = selected.some(
+    input => input.dataset.language === "true"
+  );
+
+  if (
+    selectedSubjects.length < 5 ||
+    selectedSubjects.length > 7 ||
+    !hasLanguage
+  ) {
+    subjectError.textContent =
+      "Select 5 to 7 subjects, including at least one language.";
+    return;
+  }
+
+  const level = levelSelect.value;
+  const class10Passed = class10Select.value;
+
+  if (
+    level === "Senior Secondary" &&
+    class10Passed !== "Yes"
+  ) {
+    message.style.color = "red";
+    message.textContent =
+      "Senior Secondary applicants must confirm that they have passed Class 10 from a recognised Indian board.";
+    return;
+  }
+
+  const fullName =
+    document.getElementById("fullname").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password = passwordInput.value;
+
+  const mobile =
+    document.getElementById("mobile").value.trim();
+
+  const state =
+    document.getElementById("state").value.trim();
+
+  const district =
+    document.getElementById("district").value.trim();
+
+  const qualification =
+    document.getElementById("qualification").value.trim();
+
+  const medium =
+    document.getElementById("medium").value;
+
+  const applicantCategory = categorySelect.value;
+
+  const obeAgeGroup = isOBE(level)
+    ? ageSelect.value
+    : "Not applicable";
+
+  const documentsReviewed =
+    document.getElementById("documents-reviewed").checked;
+
+  const eligibilityConfirmed =
+    document.getElementById("eligibility-confirmed").checked;
+
+  const privacyConsent =
+    document.getElementById("privacy-consent").checked;
+
+  if (
+    !documentsReviewed ||
+    !eligibilityConfirmed ||
+    !privacyConsent
+  ) {
+    message.style.color = "red";
+    message.textContent =
+      "Please complete all required declarations.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = credential.user;
+
+    await updateProfile(user, {
+      displayName: fullName
+    });
+
+    await setDoc(
+      doc(db, "studentProfiles", user.uid),
+      {
+        fullName: fullName,
+        email: email,
+        mobile: mobile,
+        dateOfBirth: dateOfBirth,
+        state: state,
+        district: district,
+        learningLevel: level,
+        previousQualification: qualification,
+        mediumOfStudy: medium,
+        subjects: selectedSubjects,
+        applicantCategory: applicantCategory,
+        residingInIndia: true,
+        obeAgeGroup: obeAgeGroup,
+        documentsReviewed: documentsReviewed,
+        class10Passed:
+          level === "Senior Secondary"
+            ? class10Passed
+            : "Not applicable",
+        eligibilityConfirmed: eligibilityConfirmed,
+        privacyConsent: privacyConsent,
+        applicationStatus: "Pending",
+        createdAt: serverTimestamp()
+      }
+    );
+
+    message.style.color = "green";
+    message.textContent =
+      "Registration successful! Your NIOS Saathi account has been created.";
+
+    form.reset();
+
+    passwordInput.type = "password";
+    passwordToggle.textContent = "Show";
+    passwordToggle.setAttribute("aria-pressed", "false");
+    passwordToggle.setAttribute("aria-label", "Show password");
+
+    updateFormSections();
+
+    setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 2000);
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    message.style.color = "red";
+
+    if (error.code === "auth/email-already-in-use") {
+      message.textContent =
+        "This email is already registered. Please use Student Login.";
+
+    } else if (
+      error.code === "permission-denied" ||
+      error.code === "firestore/permission-denied"
+    ) {
+      message.textContent =
+        "Your account was created, but your student profile could not be saved. The administrator must update Firestore security rules.";
+
+    } else {
+      message.textContent =
+        "Registration error: " + error.message;
+    }
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Registration";
+  }
+});
+
+updateFormSections();
+
+</script>
+
+</body>
+</html>

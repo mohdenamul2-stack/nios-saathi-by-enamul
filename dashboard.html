@@ -1,0 +1,1229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102D50">
+  <title>Student Dashboard | NIOS Saathi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .dashboard-intro {
+      background: #102D50;
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .dashboard-intro h2 {
+      color: white;
+      margin-top: 0;
+    }
+
+    .dashboard-intro p {
+      color: #e8eef5;
+    }
+
+    .dashboard-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0;
+    }
+
+    .dashboard-menu a {
+      background: #102D50;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dashboard-section {
+      background: white;
+      padding: 22px;
+      margin: 20px 0;
+      border-radius: 12px;
+      border: 1px solid #e2e8ee;
+      box-shadow: 0 3px 12px #0000000a;
+    }
+
+    .dashboard-section h3 {
+      color: #102D50;
+      margin-top: 0;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .profile-item {
+      padding: 12px;
+      background: #f6f8fa;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-item strong {
+      display: block;
+      color: #536273;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .profile-item span {
+      color: #102D50;
+      font-weight: 600;
+    }
+
+    #admission-status {
+      display: inline-block;
+      background: #eaf5ee;
+      color: #16834f;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .official-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .official-card {
+      display: block;
+      padding: 22px;
+      border: 1px solid #dce5ed;
+      border-radius: 11px;
+      text-decoration: none;
+      color: #102D50;
+      background: #fff;
+      transition: 0.2s ease;
+    }
+
+    .official-card:hover {
+      border-color: #35A66F;
+      background: #f7fbf8;
+      transform: translateY(-2px);
+    }
+
+    .official-card h4 {
+      color: #102D50;
+      margin: 0 0 9px;
+      font-size: 17px;
+    }
+
+    .official-card p {
+      color: #596777;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    .official-card .card-link {
+      color: #16834f;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* TMA AND PRACTICAL STATUS */
+
+    .learning-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .learning-status-card {
+      border: 1px solid #dce5ed;
+      border-radius: 11px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .learning-status-card h4 {
+      color: #102D50;
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .learning-status-label {
+      display: block;
+      color: #596777;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .learning-status-value {
+      display: inline-block;
+      padding: 9px 13px;
+      border-radius: 7px;
+      background: #eaf5ee;
+      color: #16834f;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .learning-status-value.not-awarded {
+      background: #fff4e5;
+      color: #a15c00;
+    }
+
+    .learning-status-value.not-applicable {
+      background: #eef1f4;
+      color: #536273;
+    }
+
+    .learning-status-card.disabled {
+      background: #f6f8fa;
+      border-style: dashed;
+    }
+
+    .learning-status-card.disabled .learning-status-value {
+      background: #e9edf1;
+      color: #687583;
+    }
+
+    .learning-status-note {
+      color: #687583;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    .notification-card {
+      border: 1px solid #dce3e9;
+      border-radius: 9px;
+      padding: 16px;
+      margin: 14px 0;
+      background: #fff;
+    }
+
+    .notification-card.unread {
+      border-left: 5px solid #35A66F;
+      background: #f3faf5;
+    }
+
+    .notification-card h4 {
+      color: #102D50;
+      margin: 0 0 8px;
+    }
+
+    .notification-date {
+      color: #687583;
+      font-size: 13px;
+    }
+
+    .notification-message {
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .notification-status {
+      font-size: 13px;
+      font-weight: bold;
+      color: #16834f;
+    }
+
+    .read-notification-button {
+      background: #102D50;
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .read-notification-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result-announcement-card {
+      border: 1px solid #dce5ed;
+      border-left: 5px solid #35A66F;
+      border-radius: 9px;
+      padding: 17px;
+      margin: 14px 0;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .result-announcement-card h4 {
+      color: #102D50;
+      margin: 8px 0;
+    }
+
+    .result-announcement-card p {
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .result-category {
+      display: inline-block;
+      background: #eaf6ef;
+      color: #238653;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .logout-button {
+      background: #b42318;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #dashboard-message {
+      color: #b42318;
+      overflow-wrap: anywhere;
+    }
+
+    #result-announcement-status {
+      color: #536273;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 12px;
+      }
+
+      .dashboard-section {
+        padding: 16px;
+      }
+
+      .profile-grid,
+      .official-card-grid,
+      .learning-status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-menu a {
+        font-size: 13px;
+      }
+
+      .dashboard-intro {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>NIOS SAATHI</h1>
+    <p>BY ENAMUL</p>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <button class="logout-button" id="logout-button">Logout</button>
+  </nav>
+</header>
+
+<main>
+
+  <section class="dashboard-intro">
+    <h2>Student Dashboard</h2>
+    <p>Welcome to your NIOS Saathi student portal.</p>
+    <p id="welcome-message">Verifying your account...</p>
+    <p id="dashboard-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="dashboard-menu">
+    <a href="#profile">My Profile</a>
+    <a href="#admission">Admission Status</a>
+    <a href="#tma-practical">TMA & Practical</a>
+    <a href="#official-resources">NIOS Resources</a>
+    <a href="#results">My Results</a>
+    <a href="#notifications">Notifications</a>
+  </div>
+
+  <!-- STUDENT PROFILE -->
+
+  <section class="dashboard-section" id="profile">
+    <h3>My Profile</h3>
+
+    <div class="profile-grid">
+      <div class="profile-item">
+        <strong>Full Name</strong>
+        <span id="student-name">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Email Address</strong>
+        <span id="student-email">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Mobile Number</strong>
+        <span id="student-mobile">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Date of Birth</strong>
+        <span id="student-dob">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>State</strong>
+        <span id="student-state">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>District</strong>
+        <span id="student-district">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Learning Level</strong>
+        <span id="student-level">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Previous Qualification</strong>
+        <span id="student-qualification">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Medium of Study</strong>
+        <span id="student-medium">Loading...</span>
+      </div>
+
+      <div class="profile-item">
+        <strong>Selected Subjects</strong>
+        <span id="student-subjects">Loading...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION STATUS -->
+
+  <section class="dashboard-section" id="admission">
+    <h3>Admission Status</h3>
+    <p>Your current application status:</p>
+    <h3 id="admission-status">Loading...</h3>
+    <p>
+      For assistance, please contact the NIOS Saathi administrator.
+    </p>
+  </section>
+
+  <!-- TMA AND PRACTICAL STATUS -->
+
+  <section class="dashboard-section" id="tma-practical">
+    <h3>TMA & Practical Status</h3>
+
+    <p>
+      Check the status of your Tutor Marked Assignment (TMA)
+      and Practical marks below. These statuses are updated
+      by the NIOS Saathi administrator.
+    </p>
+
+    <div class="learning-status-grid">
+
+      <div class="learning-status-card" id="tma-status-card">
+        <h4>TMA Status</h4>
+        <span class="learning-status-label">Current status</span>
+        <span
+          class="learning-status-value"
+          id="tma-status-value"
+        >
+          Loading...
+        </span>
+        <p class="learning-status-note" id="tma-status-note">
+          Your TMA status will appear here.
+        </p>
+      </div>
+
+      <div class="learning-status-card" id="practical-status-card">
+        <h4>Practical Status</h4>
+        <span class="learning-status-label">Current status</span>
+        <span
+          class="learning-status-value"
+          id="practical-status-value"
+        >
+          Loading...
+        </span>
+        <p class="learning-status-note" id="practical-status-note">
+          Your Practical status will appear here.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="learning-status-note">
+      Note: These are status updates provided by the NIOS Saathi
+      administrator. For official marks and examination records,
+      refer to the NIOS website.
+    </p>
+  </section>
+
+  <!-- OFFICIAL NIOS LINKS -->
+
+  <section class="dashboard-section" id="official-resources">
+    <h3>Official NIOS Resources</h3>
+
+    <p>
+      Access study materials and official notifications directly
+      from the NIOS website.
+    </p>
+
+    <div class="official-card-grid">
+
+      <a
+        class="official-card"
+        href="https://nios.ac.in/online-course-material.aspx"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <h4>Study Materials</h4>
+        <p>
+          Visit the official NIOS website to access available
+          course materials and subject-related learning resources.
+        </p>
+        <span class="card-link">Visit Official Website ↗</span>
+      </a>
+
+      <a
+        class="official-card"
+        href="https://sdmis.nios.ac.in/registration/home-notifications"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <h4>Official Notifications</h4>
+        <p>
+          Check announcements, admission updates and other
+          notifications published by NIOS.
+        </p>
+        <span class="card-link">Visit Official Website ↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- STUDENT RESULTS -->
+
+  <section class="dashboard-section" id="results">
+    <h3>My Results</h3>
+
+    <p>
+      Check your examination results directly through
+      the official NIOS results portal.
+    </p>
+
+    <div class="official-card-grid">
+
+      <a
+        class="official-card"
+        href="https://results.nios.ac.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <h4>Check Official NIOS Results</h4>
+
+        <p>
+          View your examination session and year,
+          subject-wise marks and grades, total marks,
+          overall result and Pass or Fail status.
+        </p>
+
+        <span class="card-link">
+          Visit Official Results Portal ↗
+        </span>
+      </a>
+
+    </div>
+
+    <h3 style="margin-top:25px;">Result Announcements</h3>
+
+    <p>
+      Important updates about NIOS examination results
+      published by the NIOS Saathi administrator.
+    </p>
+
+    <p id="result-announcement-status">
+      Loading result announcements...
+    </p>
+
+    <div id="student-results">
+      <p>Loading announcements...</p>
+    </div>
+
+    <p class="notification-date">
+      Note: Actual examination marks, grades and results are
+      provided by NIOS through its official results portal.
+      NIOS Saathi does not issue or modify examination results.
+    </p>
+  </section>
+
+  <!-- STUDENT NOTIFICATIONS -->
+
+  <section class="dashboard-section" id="notifications">
+    <h3>My Notifications</h3>
+
+    <p>
+      Receive personal updates from the NIOS Saathi administrator
+      about your admission request, approval, rejection,
+      documents or other important information.
+    </p>
+
+    <p id="notification-summary">Loading notifications...</p>
+
+    <div id="student-notifications">
+      <p>Loading...</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <h3>NIOS Saathi by Enamul</h3>
+  <p>Learn • Explore • Achieve</p>
+  <p>© 2026 NIOS Saathi by Enamul</p>
+
+  <p class="disclaimer">
+    This is an independent platform. It is not affiliated with,
+    operated by, sponsored by, or endorsed by NIOS.
+  </p>
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+const message = document.getElementById("dashboard-message");
+const logoutButton = document.getElementById("logout-button");
+
+let checkingAccount = false;
+
+
+/* GENERAL FUNCTIONS */
+
+function showValue(id, value) {
+
+  document.getElementById(id).textContent =
+    value !== undefined && value !== null && value !== ""
+      ? value
+      : "Not provided";
+
+}
+
+
+function formatNotificationDate(timestamp) {
+
+  if (!timestamp || typeof timestamp.toDate !== "function") {
+    return "Date unavailable";
+  }
+
+  return timestamp.toDate().toLocaleString();
+
+}
+
+
+/* DISPLAY TMA AND PRACTICAL STATUS */
+
+function displayLearningStatuses(data) {
+
+  const level = data.learningLevel;
+
+  const tmaCard = document.getElementById("tma-status-card");
+  const practicalCard = document.getElementById("practical-status-card");
+
+  const tmaValue = document.getElementById("tma-status-value");
+  const practicalValue = document.getElementById("practical-status-value");
+
+  const tmaNote = document.getElementById("tma-status-note");
+  const practicalNote = document.getElementById("practical-status-note");
+
+  const eligibleLevels = ["Secondary", "Senior Secondary"];
+
+  /*
+    LEVEL A, B AND C:
+    TMA and Practical are not applicable.
+  */
+
+  if (!eligibleLevels.includes(level)) {
+
+    tmaCard.classList.add("disabled");
+    practicalCard.classList.add("disabled");
+
+    tmaValue.textContent = "Not Applicable";
+    practicalValue.textContent = "Not Applicable";
+
+    tmaValue.className = "learning-status-value not-applicable";
+    practicalValue.className = "learning-status-value not-applicable";
+
+    tmaNote.textContent =
+      "TMA marks are not awarded for Level A, B and C.";
+
+    practicalNote.textContent =
+      "Practical marks are not awarded for Level A, B and C.";
+
+    return;
+
+  }
+
+  /*
+    SECONDARY AND SENIOR SECONDARY:
+    Display the status saved by the administrator.
+  */
+
+  tmaCard.classList.remove("disabled");
+  practicalCard.classList.remove("disabled");
+
+  const allowedTmaStatuses = [
+    "Mark Awarded",
+    "Mark Not Awarded"
+  ];
+
+  const allowedPracticalStatuses = [
+    "Mark Awarded",
+    "Mark Not Awarded",
+    "Not Applicable"
+  ];
+
+  const savedTmaStatus = allowedTmaStatuses.includes(data.tmaStatus)
+    ? data.tmaStatus
+    : "Mark Not Awarded";
+
+  const savedPracticalStatus =
+    allowedPracticalStatuses.includes(data.practicalStatus)
+      ? data.practicalStatus
+      : "Mark Not Awarded";
+
+  tmaValue.textContent = savedTmaStatus;
+
+  practicalValue.textContent = savedPracticalStatus;
+
+  tmaValue.className =
+    "learning-status-value" +
+    (savedTmaStatus === "Mark Not Awarded" ? " not-awarded" : "");
+
+  practicalValue.className =
+    "learning-status-value" +
+    (savedPracticalStatus === "Mark Not Awarded"
+      ? " not-awarded"
+      : savedPracticalStatus === "Not Applicable"
+        ? " not-applicable"
+        : "");
+
+  tmaNote.textContent =
+    "This status is updated by the administrator.";
+
+  practicalNote.textContent =
+    savedPracticalStatus === "Not Applicable"
+      ? "Practical marks are not applicable to your selected subjects."
+      : "This status is updated by the administrator.";
+
+}
+
+
+/* LOAD RESULT ANNOUNCEMENTS */
+
+async function loadResultAnnouncements() {
+
+  const container = document.getElementById("student-results");
+
+  const status = document.getElementById(
+    "result-announcement-status"
+  );
+
+  container.replaceChildren();
+
+  status.textContent = "Loading result announcements...";
+
+  try {
+
+    const announcementsQuery = query(
+      collection(db, "homepageAnnouncements"),
+      where("published", "==", true)
+    );
+
+    const snapshot = await getDocs(announcementsQuery);
+
+    const resultAnnouncements = snapshot.docs
+      .map(item => ({
+        id: item.id,
+        ...item.data()
+      }))
+      .filter(item =>
+        item.category === "Result Declaration"
+      );
+
+    resultAnnouncements.sort((a, b) => {
+
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+
+      return dateB - dateA;
+
+    });
+
+    if (resultAnnouncements.length === 0) {
+
+      status.textContent = "No result announcements available yet.";
+
+      const emptyMessage = document.createElement("p");
+
+      emptyMessage.textContent =
+        "When the administrator publishes a result announcement, " +
+        "it will appear here.";
+
+      container.appendChild(emptyMessage);
+
+      return;
+
+    }
+
+    status.textContent =
+      resultAnnouncements.length === 1
+        ? "1 result announcement available."
+        : resultAnnouncements.length +
+          " result announcements available.";
+
+    resultAnnouncements.forEach(announcement => {
+
+      const card = document.createElement("div");
+
+      card.className = "result-announcement-card";
+
+      const category = document.createElement("span");
+
+      category.className = "result-category";
+      category.textContent = "Result Declaration";
+
+      const title = document.createElement("h4");
+
+      title.textContent =
+        announcement.title || "NIOS Result Announcement";
+
+      const date = document.createElement("p");
+
+      date.className = "notification-date";
+
+      date.textContent =
+        "Published: " +
+        formatNotificationDate(announcement.createdAt);
+
+      const announcementMessage = document.createElement("p");
+
+      announcementMessage.className = "notification-message";
+
+      announcementMessage.textContent =
+        announcement.message || "No announcement message provided.";
+
+      const link = document.createElement("a");
+
+      link.href = "https://results.nios.ac.in/";
+
+      link.target = "_blank";
+
+      link.rel = "noopener noreferrer";
+
+      link.className = "card-link";
+
+      link.textContent = "Check Official NIOS Results ↗";
+
+      card.append(
+        category,
+        title,
+        date,
+        announcementMessage,
+        link
+      );
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Result announcement loading error:", error);
+
+    status.textContent =
+      "Unable to load result announcements.";
+
+    const errorMessage = document.createElement("p");
+
+    errorMessage.textContent =
+      "Please refresh the dashboard and try again.";
+
+    container.appendChild(errorMessage);
+
+  }
+
+}
+
+
+/* LOAD ONLY THE LOGGED-IN STUDENT'S NOTIFICATIONS */
+
+async function loadNotifications(user) {
+
+  const container = document.getElementById("student-notifications");
+
+  const summary = document.getElementById("notification-summary");
+
+  container.replaceChildren();
+
+  summary.textContent = "Loading notifications...";
+
+  try {
+
+    const notificationsQuery = query(
+      collection(db, "studentNotifications"),
+      where("studentId", "==", user.uid)
+    );
+
+    const snapshot = await getDocs(notificationsQuery);
+
+    if (snapshot.empty) {
+
+      summary.textContent = "You have no notifications yet.";
+
+      const emptyMessage = document.createElement("p");
+
+      emptyMessage.textContent =
+        "Personal updates from the administrator will appear here.";
+
+      container.appendChild(emptyMessage);
+
+      return;
+
+    }
+
+    const notifications = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    notifications.sort((a, b) => {
+
+      const dateA = a.createdAt?.toMillis?.() || 0;
+
+      const dateB = b.createdAt?.toMillis?.() || 0;
+
+      return dateB - dateA;
+
+    });
+
+    const unreadCount = notifications.filter(
+      item => item.read !== true
+    ).length;
+
+    summary.textContent =
+      "Total notifications: " + notifications.length +
+      " | Unread: " + unreadCount;
+
+    notifications.forEach(notification => {
+
+      const card = document.createElement("div");
+
+      card.className = "notification-card";
+
+      if (notification.read !== true) {
+        card.classList.add("unread");
+      }
+
+      const title = document.createElement("h4");
+
+      title.textContent =
+        notification.title || "Important Notification";
+
+      const type = document.createElement("p");
+
+      type.textContent =
+        "Type: " +
+        (notification.type || "General").replaceAll("_", " ");
+
+      const date = document.createElement("p");
+
+      date.className = "notification-date";
+
+      date.textContent =
+        formatNotificationDate(notification.createdAt);
+
+      const notificationMessage = document.createElement("p");
+
+      notificationMessage.className = "notification-message";
+
+      notificationMessage.textContent =
+        notification.message || "No message provided.";
+
+      const status = document.createElement("p");
+
+      status.className = "notification-status";
+
+      status.textContent =
+        notification.read === true ? "Read" : "Unread";
+
+      card.append(
+        title,
+        type,
+        date,
+        notificationMessage,
+        status
+      );
+
+      if (notification.read !== true) {
+
+        const readButton = document.createElement("button");
+
+        readButton.className = "read-notification-button";
+
+        readButton.textContent = "Mark as Read";
+
+        readButton.addEventListener("click", async () => {
+
+          readButton.disabled = true;
+
+          readButton.textContent = "Updating...";
+
+          try {
+
+            const notificationRef = doc(
+              db,
+              "studentNotifications",
+              notification.id
+            );
+
+            await updateDoc(notificationRef, {
+              read: true
+            });
+
+            await loadNotifications(user);
+
+          } catch (error) {
+
+            console.error("Read status error:", error);
+
+            readButton.disabled = false;
+
+            readButton.textContent = "Mark as Read";
+
+            alert(
+              "Unable to update notification. Please try again."
+            );
+
+          }
+
+        });
+
+        card.appendChild(readButton);
+
+      }
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Notification loading error:", error);
+
+    summary.textContent = "Unable to load notifications.";
+
+    const errorMessage = document.createElement("p");
+
+    errorMessage.textContent =
+      "Please refresh the dashboard and try again.";
+
+    container.appendChild(errorMessage);
+
+  }
+
+}
+
+
+/* CHECK AUTHENTICATION */
+
+onAuthStateChanged(auth, async (user) => {
+
+  if (checkingAccount) return;
+
+  if (!user) {
+
+    window.location.replace("login.html");
+
+    return;
+
+  }
+
+  checkingAccount = true;
+
+  document.getElementById("welcome-message").textContent =
+    "Welcome, " + (user.displayName || user.email);
+
+  showValue("student-email", user.email);
+
+  try {
+
+    /* CHECK WHETHER THIS ACCOUNT IS AN ADMIN */
+
+    const adminRef = doc(db, "admins", user.uid);
+
+    const adminSnapshot = await getDoc(adminRef);
+
+    if (
+      adminSnapshot.exists() &&
+      adminSnapshot.data().role === "admin"
+    ) {
+
+      window.location.replace("admin.html");
+
+      return;
+
+    }
+
+
+    /* CHECK STUDENT PROFILE */
+
+    const profileRef = doc(db, "studentProfiles", user.uid);
+
+    const profileSnapshot = await getDoc(profileRef);
+
+    if (!profileSnapshot.exists()) {
+
+      message.textContent =
+        "Student profile not found. Please log in with a registered student account.";
+
+      await signOut(auth);
+
+      window.location.replace("login.html");
+
+      return;
+
+    }
+
+    const data = profileSnapshot.data();
+
+
+    /* DISPLAY STUDENT PROFILE */
+
+    showValue("student-name", data.fullName);
+
+    showValue("student-email", data.email);
+
+    showValue("student-mobile", data.mobile);
+
+    showValue("student-dob", data.dateOfBirth);
+
+    showValue("student-state", data.state);
+
+    showValue("student-district", data.district);
+
+    showValue("student-level", data.learningLevel);
+
+    showValue("student-qualification", data.previousQualification);
+
+    showValue("student-medium", data.mediumOfStudy);
+
+    showValue(
+      "student-subjects",
+      Array.isArray(data.subjects)
+        ? data.subjects.join(", ")
+        : ""
+    );
+
+
+    /* DISPLAY ADMISSION STATUS */
+
+    showValue("admission-status", data.applicationStatus);
+
+
+    /* DISPLAY TMA AND PRACTICAL STATUS */
+
+    displayLearningStatuses(data);
+
+
+    /* LOAD STUDENT NOTIFICATIONS */
+
+    await loadNotifications(user);
+
+
+    /* LOAD RESULT ANNOUNCEMENTS */
+
+    await loadResultAnnouncements();
+
+  } catch (error) {
+
+    console.error("Dashboard error:", error);
+
+    message.textContent =
+      "Unable to load your account. Please try again. " +
+      error.message;
+
+  }
+
+});
+
+
+/* STUDENT LOGOUT */
+
+logoutButton.addEventListener("click", async () => {
+
+  logoutButton.disabled = true;
+
+  logoutButton.textContent = "Logging out...";
+
+  try {
+
+    await signOut(auth);
+
+    window.location.replace("login.html");
+
+  } catch (error) {
+
+    message.textContent = "Logout failed: " + error.message;
+
+    logoutButton.disabled = false;
+
+    logoutButton.textContent = "Logout";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
