@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102D50">
+<title>NIOS Saathi</title>
+<link rel="manifest" href="app-manifest.json">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font-family:system-ui,sans-serif;background:#fff}
+iframe{flex:1;width:100%;border:0;min-height:0}
+nav{display:flex;border-top:1px solid #e5e9ee;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#111;font:500 12px system-ui,sans-serif;cursor:pointer}
+button.active{color:#2ea56f;font-weight:700}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<iframe id="page" title="NIOS Saathi" src="dashboard.html" allow="web-share; clipboard-write"></iframe>
+<nav></nav>
+<script>
+const tabs = {
+  home:    ['Home',    '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', ['admission']],
+  study:   ['Study',   '<path d="M3 5h6a3 3 0 013 3 3 3 0 013-3h6v14h-6a3 3 0 00-3 2 3 3 0 00-3-2H3zM12 8v13"/>', ['tma-practical','official-resources']],
+  alerts:  ['Alerts',  '<path d="M6 17v-6a6 6 0 0112 0v6l2 1H4zM10 21h4"/>', ['notifications']],
+  results: ['Results', '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>', ['results']],
+  profile: ['Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>', ['profile']]
+};
+const frame = document.getElementById('page');
+const nav = document.querySelector('nav');
+let current = 'home';
+
+for (const [key, [label, icon]] of Object.entries(tabs)) {
+  const b = document.createElement('button');
+  b.dataset.tab = key;
+  b.innerHTML = `<svg viewBox="0 0 24 24">${icon}</svg>${label}`;
+  b.onclick = () => {
+    current = key;
+    mark();
+    if (frame.contentWindow.location.pathname.endsWith('dashboard.html')) apply();
+    else frame.src = 'dashboard.html';
+  };
+  nav.appendChild(b);
+}
+
+function mark() {
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.tab === current));
+}
+
+// Changes only what the app shows; the website files are not edited
+function apply() {
+  const d = frame.contentDocument;
+  if (!d.getElementById('app-style')) {
+    const s = d.createElement('style');
+    s.id = 'app-style';
+    s.textContent = 'header nav a,.dashboard-menu,[data-app-hide]{display:none!important}';
+    d.head.appendChild(s);
+  }
+  if (!frame.contentWindow.location.pathname.endsWith('dashboard.html')) return;
+  d.querySelectorAll('main > .dashboard-section').forEach(s =>
+    s.toggleAttribute('data-app-hide', !tabs[current][2].includes(s.id)));
+  d.querySelector('.dashboard-intro').toggleAttribute('data-app-hide', current !== 'home');
+  if (!d.getElementById('app-more')) {
+    const p = d.createElement('p');
+    p.id = 'app-more';
+    p.innerHTML = '<a href="index.html">Announcements and gallery</a>';
+    d.getElementById('admission').appendChild(p);
+  }
+  frame.contentWindow.scrollTo(0, 0);
+}
+
+frame.addEventListener('load', apply);
+mark();
+</script>
+</body>
+</html>
